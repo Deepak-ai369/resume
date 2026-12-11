@@ -632,6 +632,9 @@ footer {
 .gh-note { margin: 10px 2px 0; color: var(--dim); font-size: 12.5px; }
 
 @media (max-width: 640px) {
+  .block-head { flex-wrap: wrap; row-gap: 3px; }
+  .block-head h2 { white-space: nowrap; font-size: 12px; }
+  .block-head .right { margin-left: 0; }
   .pins { grid-template-columns: 1fr; }
   .repo-row { grid-template-columns: 1fr; padding: 12px 14px; }
   .repo-meta { gap: 12px; margin-top: 6px; }
