@@ -411,6 +411,7 @@ function start() {
         { cam: new THREE.Vector3(0, 0.05, 3.1), look: new THREE.Vector3(0, -0.3, 0) },
         { cam: new THREE.Vector3(4.3, 0.35, 2.5), look: new THREE.Vector3(4.62, -0.1, 0) }
       ];
+  [cardsGroup, laptop].forEach((g) => { if (g) g.visible = false; });
   const lookAt = stations[0].look.clone();
   let station = 0;
 
@@ -419,6 +420,7 @@ function start() {
     station = i;
     document.querySelectorAll('.station').forEach((b, j) => b.classList.toggle('on', j === i));
     document.body.setAttribute('data-station', String(i));
+    [badgePivot, cardsGroup, laptop].forEach((g, j) => { if (g) g.visible = (j === i); });
     const s = stations[i];
     if (gsap && !instant) {
       gsap.to(camera.position, { x: s.cam.x, y: s.cam.y, z: s.cam.z, duration: reduce ? 0.01 : 1.05, ease: 'power2.inOut' });
