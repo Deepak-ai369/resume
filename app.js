@@ -92,3 +92,193 @@
     sections.forEach(function (s) { if (s) spy.observe(s); });
   }
 })();
+
+// live GitHub section
+(function () {
+  var list = document.getElementById('gh-repos');
+  if (!list) return;
+  var countEl = document.getElementById('gh-count');
+  var stampEl = document.getElementById('gh-stamp');
+  var noteEl = document.getElementById('gh-note');
+
+  var FALLBACK = [
+  {
+    "name": "studyflow",
+    "description": "An open-source AI tutor for classes 9-12: a short plan, then one idea at a time with diagrams, checkpoint questions and a draw-it-yourself stage.",
+    "language": "TypeScript",
+    "stars": 0,
+    "pushed": "2026-12-10",
+    "url": "https://github.com/Deepak-ai369/studyflow"
+  },
+  {
+    "name": "coaching-site-demo",
+    "description": "One-page website template for a coaching institute. Demo, not a real institute.",
+    "language": "HTML",
+    "stars": 0,
+    "pushed": "2026-12-09",
+    "url": "https://github.com/Deepak-ai369/coaching-site-demo"
+  },
+  {
+    "name": "webhook-inspector",
+    "description": "Local webhook capture and replay server. Java, no dependencies.",
+    "language": "Java",
+    "stars": 0,
+    "pushed": "2026-12-06",
+    "url": "https://github.com/Deepak-ai369/webhook-inspector"
+  },
+  {
+    "name": "openapi-breaking-diff",
+    "description": "Lists breaking changes between two OpenAPI 3 specs (JSON). Java CLI, CI-friendly.",
+    "language": "Java",
+    "stars": 0,
+    "pushed": "2026-12-06",
+    "url": "https://github.com/Deepak-ai369/openapi-breaking-diff"
+  },
+  {
+    "name": "mock-api-server",
+    "description": "Mock REST API from a JSON file with delay and random error injection. Java, no dependencies.",
+    "language": "Java",
+    "stars": 0,
+    "pushed": "2026-12-06",
+    "url": "https://github.com/Deepak-ai369/mock-api-server"
+  },
+  {
+    "name": "issue-triage-agent",
+    "description": "Triages new GitHub issues with an LLM (or offline rules): label, summary, drafted reply for human review. Java, no dependencies.",
+    "language": "Java",
+    "stars": 0,
+    "pushed": "2026-12-06",
+    "url": "https://github.com/Deepak-ai369/issue-triage-agent"
+  },
+  {
+    "name": "flaky-test-tracker",
+    "description": "Ranks flaky tests from JUnit XML reports across CI runs. Java CLI.",
+    "language": "Java",
+    "stars": 0,
+    "pushed": "2026-12-06",
+    "url": "https://github.com/Deepak-ai369/flaky-test-tracker"
+  },
+  {
+    "name": "env-drift",
+    "description": "Compare .env.example with real env files: finds missing, blank and undocumented keys. Java CLI, CI-friendly.",
+    "language": "Java",
+    "stars": 0,
+    "pushed": "2026-12-06",
+    "url": "https://github.com/Deepak-ai369/env-drift"
+  },
+  {
+    "name": "relay-mini-helpdesk",
+    "description": "",
+    "language": "Java",
+    "stars": 0,
+    "pushed": "2026-12-06",
+    "url": "https://github.com/Deepak-ai369/relay-mini-helpdesk"
+  },
+  {
+    "name": "vulnscan",
+    "description": "Single-file Python scanner: hardcoded secrets, risky code patterns, vulnerable dependencies (OSV.dev), risky CI and Docker settings, ranked by severity.",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-04",
+    "url": "https://github.com/Deepak-ai369/vulnscan"
+  },
+  {
+    "name": "ai-news-bot",
+    "description": "Posts AI news from RSS feeds to a Telegram channel every 3 hours via GitHub Actions",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-02",
+    "url": "https://github.com/Deepak-ai369/ai-news-bot"
+  },
+  {
+    "name": "breathe-esg-prototype",
+    "description": "",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-05-28",
+    "url": "https://github.com/Deepak-ai369/breathe-esg-prototype"
+  }
+];
+
+  var DESC = {
+    'relay-mini-helpdesk': 'Support ticket system: JWT login, two roles, 14 REST endpoints, PostgreSQL.',
+    'breathe-esg-prototype': 'ESG data ingestion and analyst review: React front end, Django REST back end.'
+  };
+  var LANG = { Java: '#b07219', TypeScript: '#3178c6', JavaScript: '#f1e05a', Python: '#3572A5', HTML: '#e34c26', CSS: '#563d7c', Go: '#00ADD8', 'C#': '#178600', Shell: '#89e051' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function ago(iso) {
+    var then = new Date(iso + 'T00:00:00Z').getTime();
+    if (isNaN(then)) return '';
+    var d = Math.floor((Date.now() - then) / 86400000);
+    if (d <= 0) return 'today';
+    if (d === 1) return 'yesterday';
+    if (d < 7) return d + ' days ago';
+    if (d < 30) return Math.floor(d / 7) + (d < 14 ? ' week ago' : ' weeks ago');
+    if (d < 365) return Math.floor(d / 30) + ' months ago';
+    return Math.floor(d / 365) + ' years ago';
+  }
+
+  function render(repos, live) {
+    repos.sort(function (a, b) { return (b.pushed || '').localeCompare(a.pushed || ''); });
+    var stars = repos.reduce(function (n, r) { return n + (r.stars || 0); }, 0);
+    list.innerHTML = repos.map(function (r) {
+      var desc = r.description || DESC[r.name] || '';
+      var lang = r.language || '';
+      var dot = LANG[lang] || '#8b949e';
+      return '<a class="repo-row" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+        '<span class="repo-main"><span class="repo-name">' + esc(r.name) + '</span>' +
+        (desc ? '<span class="repo-desc">' + esc(desc) + '</span>' : '') + '</span>' +
+        '<span class="repo-meta">' +
+          (lang ? '<span class="lang"><i style="background:' + dot + '"></i>' + esc(lang) + '</span>' : '') +
+          '<span class="star" title="stars">&#9733; ' + (r.stars || 0) + '</span>' +
+          '<span class="pushed">' + esc(ago(r.pushed)) + '</span>' +
+        '</span></a>';
+    }).join('');
+
+    countEl.textContent = repos.length + ' repositories';
+    stampEl.textContent = live ? (stars ? stars + ' stars, live from GitHub' : 'live from GitHub') : 'cached copy';
+    if (noteEl && !live) {
+      noteEl.textContent = 'GitHub did not answer just now, so this is the list as it stood on 11 Dec 2026. The links still go to the real repositories.';
+    }
+  }
+
+  function load() {
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; render(FALLBACK.slice(), false); } }, 7000);
+    fetch('https://api.github.com/users/Deepak-ai369/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        var repos = (Array.isArray(data) ? data : []).filter(function (r) {
+          return !r.fork && r.name !== 'resume';
+        }).map(function (r) {
+          return {
+            name: r.name,
+            description: (r.description || '').replace(/\u2019/g, "'"),
+            language: r.language,
+            stars: r.stargazers_count,
+            pushed: (r.pushed_at || '').slice(0, 10),
+            url: r.html_url
+          };
+        });
+        if (!repos.length) { render(FALLBACK.slice(), false); return; }
+        render(repos, true);
+      })
+      .catch(function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        render(FALLBACK.slice(), false);
+      });
+  }
+
+  load();
+})();
