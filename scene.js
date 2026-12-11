@@ -35,22 +35,24 @@ function start() {
   renderer.setClearColor(0x0a0b0d, 0);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a0b0d, 0.048);
+  scene.fog = new THREE.FogExp2(0x0a0b0d, 0.038);
 
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
 
-  scene.add(new THREE.AmbientLight(0x8fa0bb, 1.15));
-  const key = new THREE.DirectionalLight(0xffffff, 2.1);
+  scene.add(new THREE.AmbientLight(0x93a6c4, 0.85));
+  scene.add(new THREE.HemisphereLight(0x9fc0ff, 0x14161b, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 2.7);
   key.position.set(5, 8, 7);
   scene.add(key);
-  const rimA = new THREE.PointLight(0x58a6ff, 90, 46);
+  const rimA = new THREE.PointLight(0x58a6ff, 120, 50);
   rimA.position.set(-8, 4, -7);
   scene.add(rimA);
-  const rimB = new THREE.PointLight(0xa371f7, 70, 46);
+  const rimB = new THREE.PointLight(0xa371f7, 95, 50);
   rimB.position.set(8, -3, -6);
   scene.add(rimB);
 
   const group = new THREE.Group();
+  group.position.y = 1.15;
   scene.add(group);
 
   const geom = new THREE.IcosahedronGeometry(1, 1);
@@ -59,7 +61,7 @@ function start() {
   const pickable = [];
 
   function makeLabel(text) {
-    const fs = 34, pad = 14;
+    const fs = 40, pad = 16;
     const c = document.createElement('canvas');
     let ctx = c.getContext('2d');
     const font = '600 ' + fs + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
@@ -78,7 +80,7 @@ function start() {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
       map: tex, transparent: true, depthWrite: false, opacity: 0.92, fog: true
     }));
-    const s = 0.0046;
+    const s = 0.0056;
     sprite.scale.set(c.width * s, c.height * s, 1);
     return sprite;
   }
@@ -88,7 +90,7 @@ function start() {
     repos.forEach((r, i) => {
       const pinned = PINNED.indexOf(r.name) !== -1;
       const color = new THREE.Color(LANG_COLORS[r.language] || '#98a0ac');
-      const size = 0.52 + (pinned ? 0.26 : 0) + Math.min(r.stars || 0, 6) * 0.03;
+      const size = 0.62 + (pinned ? 0.3 : 0) + Math.min(r.stars || 0, 6) * 0.03;
 
       const mat = new THREE.MeshStandardMaterial({
         color: color,
@@ -107,10 +109,10 @@ function start() {
       mesh.add(wire);
 
       const angle = (i / n) * Math.PI * 2;
-      const radius = 4.3 + (i % 3) * 0.85;
+      const radius = 4.5 + (i % 3) * 1.05;
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
-      const y = Math.sin(i * 1.7) * 0.95 - 0.1;
+      const y = Math.sin(i * 1.7) * 1.1 - 0.1;
 
       const node = new THREE.Group();
       node.position.set(x, y, z);
@@ -142,14 +144,14 @@ function start() {
 
     // a faint floor grid for depth
     const grid = new THREE.GridHelper(34, 24, 0x1b2027, 0x14171c);
-    grid.position.y = -3.2;
+    grid.position.y = -2.4;
     grid.material.transparent = true;
     grid.material.opacity = 0.55;
     scene.add(grid);
   }
 
   /* ---------- camera orbit ---------- */
-  const view = { theta: 0.55, phi: 0.24, radius: 14.2, tTheta: 0.55, tPhi: 0.24, tRadius: 14.2 };
+  const view = { theta: 0.55, phi: 0.17, radius: 13.6, tTheta: 0.55, tPhi: 0.17, tRadius: 13.6 };
   let idleSince = performance.now();
   let userActive = false;
 
@@ -160,7 +162,7 @@ function start() {
       Math.sin(p) * r + 0.6,
       Math.cos(p) * Math.cos(t) * r
     );
-    camera.lookAt(0, 0.1, 0);
+    camera.lookAt(0, 0.55, 0);
   }
 
   /* ---------- pointer ---------- */
@@ -179,7 +181,7 @@ function start() {
   }
 
   canvas.addEventListener('pointerdown', (ev) => {
-    canvas.setPointerCapture(ev.pointerId);
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     dragging = true;
     moved = 0;
@@ -333,7 +335,7 @@ function start() {
 
   window.CVScene = {
     setPaused(v) { paused = !!v; },
-    reset() { view.tTheta = 0.55; view.tPhi = 0.24; view.tRadius = 14.2; }
+    reset() { view.tTheta = 0.55; view.tPhi = 0.17; view.tRadius = 13.6; }
   };
 }
 
