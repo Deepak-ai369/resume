@@ -9,7 +9,7 @@ const LANG = {
   HTML: '#e2704a', CSS: '#8f6bd8', Go: '#4fc7d8', Shell: '#7fd88f'
 };
 
-const stage = document.getElementById('hero');
+const stage = document.getElementById('stage') || document.getElementById('hero');
 const canvas = document.getElementById('scene');
 
 function bail(reason) {
@@ -402,14 +402,14 @@ function start() {
   /* ---------------- stations ---------------- */
   const stations = isPhone
     ? [
-        { cam: new THREE.Vector3(-4.2, 1.05, 4.6), look: new THREE.Vector3(-4.2, 0.55, 0) },
-        { cam: new THREE.Vector3(0, 0.05, 7.4), look: new THREE.Vector3(0, -0.55, 0) },
-        { cam: new THREE.Vector3(4.2, 0.3, 5.2), look: new THREE.Vector3(4.2, -0.35, 0) }
+        { cam: new THREE.Vector3(-4.2, 1.0, 4.0), look: new THREE.Vector3(-4.2, 0.6, 0) },
+        { cam: new THREE.Vector3(0, 0.2, 5.6), look: new THREE.Vector3(0, -0.25, 0) },
+        { cam: new THREE.Vector3(4.2, 0.3, 4.2), look: new THREE.Vector3(4.2, -0.1, 0) }
       ]
     : [
-        { cam: new THREE.Vector3(-4.2, 1.18, 2.9), look: new THREE.Vector3(-5.15, 0.92, 0) },
-        { cam: new THREE.Vector3(0, 0.05, 3.95), look: new THREE.Vector3(0, -0.26, 0) },
-        { cam: new THREE.Vector3(4.3, 0.4, 2.45), look: new THREE.Vector3(4.62, -0.12, 0) }
+        { cam: new THREE.Vector3(-4.2, 1.15, 2.7), look: new THREE.Vector3(-5.15, 0.9, 0) },
+        { cam: new THREE.Vector3(0, 0.05, 3.1), look: new THREE.Vector3(0, -0.3, 0) },
+        { cam: new THREE.Vector3(4.3, 0.35, 2.5), look: new THREE.Vector3(4.62, -0.1, 0) }
       ];
   const lookAt = stations[0].look.clone();
   let station = 0;
