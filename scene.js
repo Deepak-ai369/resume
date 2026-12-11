@@ -192,13 +192,13 @@ function start() {
     });
   }
 
-  function cardTexture(repo, idx, blur) {
+  function cardTexture(repo, idx, blur, blurPx) {
     const lang = repo.language || '';
     const dot = LANG[lang] || '#8b949e';
     return makeTexture(768, 492, (ctx, W, H) => {
       const w = 512, h = 328;
       ctx.scale(1.5, 1.5);
-      if (blur) ctx.filter = 'blur(6px)';
+      if (blur) ctx.filter = 'blur(' + (blurPx || 7) + 'px)';
       ctx.clearRect(0, 0, w, h);
       const g = ctx.createLinearGradient(0, 0, w, h);
       g.addColorStop(0, 'rgba(64,74,88,0.96)');
@@ -423,9 +423,9 @@ function start() {
     for (let i = 0; i <= 12; i++) {
       const t = i / 12;
       pts.push(new THREE.Vector3(
-        Math.sin(t * Math.PI) * 0.18 + badgePivot.rotation.z * 1.2 * t,
-        lerp(0.4, 0, t),
-        0
+        Math.sin(t * Math.PI) * 0.22 + badgePivot.rotation.z * 1.2 * t,
+        lerp(0.62, 0, t),
+        -t * 1.05
       ));
     }
     const curve = new THREE.CatmullRomCurve3(pts);
@@ -478,18 +478,18 @@ function start() {
     for (let g = 0; g < ghosts; g++) {
       const repo = list[g % list.length];
       const near = g >= (isPhone ? 3 : 5);
-      const size = near ? 1.7 : 1.15;
+      const size = near ? 1.15 : 1.05;
       const m = new THREE.Mesh(
         new THREE.PlaneGeometry(CARD_W * size, CARD_H * size),
         new THREE.MeshBasicMaterial({
-          map: cardTexture(repo, g, true), transparent: true,
-          opacity: near ? 0.34 : 0.5, depthWrite: false
+          map: cardTexture(repo, g, true, near ? 13 : 7), transparent: true,
+          opacity: near ? 0.26 : 0.45, depthWrite: false
         })
       );
       m.position.set(
         (g % 2 ? 1 : -1) * (2.9 + (g % 3) * 0.7),
         ((g % 3) - 1) * 1.15,
-        near ? 1.9 + g * 0.25 : -2.4 - g * 0.4
+        near ? 2.6 + g * 0.3 : -2.4 - g * 0.4
       );
       m.rotation.z = (g % 2 ? -1 : 1) * 0.05;
       cardsGroup.add(m);
