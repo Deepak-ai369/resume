@@ -53,6 +53,7 @@ function start() {
 
   const group = new THREE.Group();
   group.position.y = 1.15;
+  group.position.x = 2.2;
   scene.add(group);
 
   const geom = new THREE.IcosahedronGeometry(1, 1);
@@ -271,6 +272,8 @@ function start() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    group.position.x = w < 760 ? 0 : 2.2;
+    group.position.y = w < 760 ? 0.4 : 1.15;
   }
 
   function frame() {
