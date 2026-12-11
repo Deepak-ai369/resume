@@ -409,7 +409,7 @@ function start() {
     : [
         { cam: new THREE.Vector3(-4.2, 1.18, 2.9), look: new THREE.Vector3(-5.15, 0.92, 0) },
         { cam: new THREE.Vector3(0, 0.05, 3.95), look: new THREE.Vector3(0, -0.26, 0) },
-        { cam: new THREE.Vector3(4.35, 0.55, 3.0), look: new THREE.Vector3(4.85, -0.28, 0) }
+        { cam: new THREE.Vector3(4.3, 0.4, 2.45), look: new THREE.Vector3(4.62, -0.12, 0) }
       ];
   const lookAt = stations[0].look.clone();
   let station = 0;
