@@ -771,3 +771,12 @@ body[data-station="1"] .stage-tools { opacity: 1; pointer-events: auto; }
 @media (min-width: 641px) {
   .stage { height: clamp(300px, 40vh, 430px) !important; }
 }
+
+/* controls live under the stage, never on top of it */
+.stage-ui--below {
+  position: static; bottom: auto; left: auto; right: auto;
+  margin: 10px 0 4px; padding: 0 16px; z-index: 1;
+}
+@media (max-width: 640px) {
+  .stage-ui--below { margin: 8px 0 2px; gap: 8px; }
+}
