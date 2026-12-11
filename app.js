@@ -427,7 +427,7 @@
   function loadScene() {
     var s = document.createElement('script');
     s.type = 'module';
-    s.src = 'scene.js?v=9';
+    s.src = 'scene.js?v=10';
     s.onerror = function () { setMode('list'); };
     document.body.appendChild(s);
   }
