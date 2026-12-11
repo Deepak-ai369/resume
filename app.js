@@ -77,22 +77,6 @@
     });
   });
 
-  // section reveal
-  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
-
-  document.querySelectorAll('section.block, .contact').forEach(function (el) {
-    if (reduce || !io) { el.classList.add('in'); return; }
-    el.classList.add('reveal');
-    io.observe(el);
-  });
-
   // tabs: highlight the section in view
   var links = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
