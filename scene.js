@@ -401,14 +401,14 @@ function start() {
   /* ---------------- stations ---------------- */
   const stations = isPhone
     ? [
-        { cam: new THREE.Vector3(-2.6, 1.35, 4.3), look: new THREE.Vector3(-2.6, 1.15, 0) },
-        { cam: new THREE.Vector3(0, 0.55, 7.4), look: new THREE.Vector3(0, 0.4, 0) },
-        { cam: new THREE.Vector3(2.6, 0.75, 5.2), look: new THREE.Vector3(2.6, 0.45, 0) }
+        { cam: new THREE.Vector3(-2.6, 1.3, 4.6), look: new THREE.Vector3(-2.6, 0.75, 0) },
+        { cam: new THREE.Vector3(0, 0.35, 7.8), look: new THREE.Vector3(0, -0.15, 0) },
+        { cam: new THREE.Vector3(2.6, 0.6, 5.6), look: new THREE.Vector3(2.6, 0.0, 0) }
       ]
     : [
-        { cam: new THREE.Vector3(-2.6, 1.12, 2.35), look: new THREE.Vector3(-2.6, 1.02, 0) },
-        { cam: new THREE.Vector3(0, 0.12, 3.9), look: new THREE.Vector3(0, 0.1, 0) },
-        { cam: new THREE.Vector3(2.6, 0.42, 2.9), look: new THREE.Vector3(2.6, 0.12, 0) }
+        { cam: new THREE.Vector3(-2.6, 1.05, 3.0), look: new THREE.Vector3(-2.6, 0.5, 0) },
+        { cam: new THREE.Vector3(0, 0.05, 4.4), look: new THREE.Vector3(0, -0.4, 0) },
+        { cam: new THREE.Vector3(2.6, 0.35, 3.3), look: new THREE.Vector3(2.6, -0.25, 0) }
       ];
   const lookAt = stations[0].look.clone();
   let station = 0;
