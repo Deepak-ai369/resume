@@ -715,14 +715,28 @@ footer {
 .panel-note { margin: 10px 0 0; font-size: 12px; color: var(--dim); }
 
 @media (max-width: 640px) {
-  .hero { min-height: 0; padding: 0 0 26px; display: block; }
-  #scene { position: absolute; top: 0; left: 0; width: 100%; height: 46vh; bottom: auto; }
-  
+  .hero { min-height: 0; padding: 0; display: block; }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-in { padding: 0 16px; }
+  .hero-in h1 { font-size: 24px; }
+  .hero-lede { font-size: 14px; }
+  .hero-hint { font-size: 10.5px; }
+  .hero-list { padding: 0 16px; max-height: 42vh; }
+  .hrow { grid-template-columns: 1fr; }
+  .hrow-meta { margin-top: 4px; }
+  .panel { right: 8px; left: 8px; bottom: 8px; width: auto; max-height: 68vh; }
+  .stage { height: 44vh; min-height: 280px; }
+  .stage-ui { bottom: 10px; gap: 8px; padding: 0 10px; }
+  .station { font-size: 11.5px; padding: 5px 10px; }
+  .btn-sm { font-size: 11.5px; padding: 5px 10px; }
+  .stage-tools { display: none; }
+}
+
 /* ---------- stage ui ---------- */
 .stage-ui {
-  position: absolute; left: 0; right: 0; bottom: 12px; z-index: 4;
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  flex-wrap: wrap; padding: 0 24px; pointer-events: none;
+  position: absolute; left: 0; right: 0; bottom: 14px; z-index: 4;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; flex-wrap: wrap; padding: 0 16px; pointer-events: none;
 }
 .stations, .stage-tools { display: flex; gap: 6px; pointer-events: auto; }
 .station {
@@ -737,29 +751,7 @@ footer {
 .stage-tools { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 body[data-station="1"] .stage-tools { opacity: 1; pointer-events: auto; }
 
-@media (max-width: 640px) {
-  .hero { min-height: 0; height: 86vh; padding: 0; display: flex; align-items: flex-end; }
-  #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-  
-
-/* stage controls: pinned to the bottom of the stage band */
-.stage-ui {
-  position: absolute !important; left: 0 !important; right: 0 !important; bottom: 14px !important; top: auto !important; z-index: 4;
-  display: flex; align-items: center; justify-content: center;
-  gap: 10px; flex-wrap: wrap; padding: 0 16px; pointer-events: none;
-}
-@media (max-width: 640px) {
-  .stage-ui { bottom: 10px; gap: 8px; padding: 0 10px; }
-  .stage-tools { display: none; }
-}
-
-/* hard fix: copy band stacked above the stage band, never side by side */
-.hero { display: block !important; align-items: stretch !important; min-height: 0 !important; }
+/* copy band sits above the stage band, never over it */
+.hero { display: block !important; min-height: 0 !important; }
 .hero-in, .stage { width: 100% !important; max-width: 100% !important; }
 .stage { margin: 18px 0 0 !important; }
-@media (max-width: 640px) {
-  .hero-in { padding: 0 16px !important; }
-  .stage { height: 44vh !important; min-height: 280px !important; margin-top: 14px !important; }
-  .stage-ui { padding: 0 8px !important; }
-  .station { font-size: 11.5px !important; padding: 5px 10px !important; }
-}
