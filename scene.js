@@ -54,7 +54,7 @@ function start() {
   scene.add(group);
 
   const geom = new THREE.IcosahedronGeometry(1, 1);
-  const wireGeom = new THREE.IcosahedronGeometry(1, 1.02);
+  const wireGeom = new THREE.IcosahedronGeometry(1, 1);
   const nodes = [];
   const pickable = [];
 
@@ -103,6 +103,7 @@ function start() {
       const wire = new THREE.Mesh(wireGeom, new THREE.MeshBasicMaterial({
         color: color, wireframe: true, transparent: true, opacity: 0.2
       }));
+      wire.scale.setScalar(1.045);
       mesh.add(wire);
 
       const angle = (i / n) * Math.PI * 2;
@@ -317,7 +318,9 @@ function start() {
   window.addEventListener('resize', resize);
 
   /* ---------- boot ---------- */
-  const load = (window.CV && window.CV.loadRepos) ? window.CV.loadRepos() : Promise.resolve([]);
+  const load = (window.CV && window.CV.loadRepos)
+    ? window.CV.loadRepos().then((res) => (res && res.repos) ? res.repos : [])
+    : Promise.resolve([]);
   load.then((repos) => {
     if (!repos || !repos.length) { bail('nodata'); return; }
     build(repos);
