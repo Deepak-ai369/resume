@@ -734,7 +734,8 @@ body[data-station="2"] .hero-copy .hero-lede { opacity: 0; }
   #scene { position: absolute; top: 0; left: 0; width: 100%; height: 46vh; bottom: auto; }
   .hero-scrim { background: linear-gradient(180deg, rgba(10,11,13,.35) 0%, rgba(10,11,13,0) 24%, rgba(10,11,13,.55) 38vh, var(--bg) 46vh); }
   .hero-in { padding: 44vh 16px 0; }
-  .hero-copy { max-width: none; }
+  .hero-copy { max-width: none; position: relative; z-index: 3; padding-top: 46px;
+    background: linear-gradient(180deg, rgba(11,13,16,0) 0%, rgba(11,13,16,0.92) 16%, #0b0d10 62%); }
   .hero-in h1 { font-size: 24px; }
   .hero-lede { font-size: 14px; }
   .hero-hint { font-size: 10.5px; }
