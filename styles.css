@@ -142,12 +142,11 @@ main {
   line-height: 1.14;
   letter-spacing: -0.025em;
   font-weight: 650;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px;
 }
 .badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
@@ -155,7 +154,7 @@ main {
   border-radius: 999px;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 .badge.open { color: #fff; background: #238636; }
 .badge.merged { color: #fff; background: #8957e5; }
