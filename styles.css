@@ -755,3 +755,8 @@ body[data-station="1"] .stage-tools { opacity: 1; pointer-events: auto; }
 .hero { display: block !important; min-height: 0 !important; }
 .hero-in, .stage { width: 100% !important; max-width: 100% !important; }
 .stage { margin: 18px 0 0 !important; }
+
+/* the stage is its own block, outside the copy section */
+.stage { display: block !important; width: 100% !important; max-width: 100% !important;
+  height: clamp(340px, 56vh, 560px); position: relative; overflow: hidden; margin: 0 0 6px; }
+@media (max-width: 640px) { .stage { height: 42vh !important; min-height: 270px !important; } }
