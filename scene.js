@@ -307,13 +307,15 @@ function start() {
 
   const poolTex = makeTexture(256, 256, (ctx, w, h) => {
     const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    g.addColorStop(0, 'rgba(255,214,170,0.26)');
-    g.addColorStop(0.4, 'rgba(150,185,255,0.09)');
+    g.addColorStop(0, 'rgba(255,214,170,0.17)');
+    g.addColorStop(0.25, 'rgba(190,200,255,0.10)');
+    g.addColorStop(0.55, 'rgba(140,170,255,0.05)');
+    g.addColorStop(0.8, 'rgba(90,120,220,0.02)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   });
   const pool = new THREE.Mesh(
-    new THREE.PlaneGeometry(20, 13),
+    new THREE.PlaneGeometry(30, 19),
     new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   pool.rotation.x = -Math.PI / 2;
@@ -368,9 +370,9 @@ function start() {
   const dustGeo = new THREE.BufferGeometry();
   const dustPos = new Float32Array(DUST * 3);
   for (let i = 0; i < DUST; i++) {
-    dustPos[i * 3] = (Math.random() - 0.5) * 20;
-    dustPos[i * 3 + 1] = Math.random() * 5.5 - 0.9;
-    dustPos[i * 3 + 2] = (Math.random() - 0.4) * 10;
+    dustPos[i * 3] = (Math.random() - 0.5) * 18;
+    dustPos[i * 3 + 1] = Math.random() * 3.6 - 0.9;
+    dustPos[i * 3 + 2] = (Math.random() - 0.35) * 7;
   }
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
@@ -532,14 +534,14 @@ function start() {
   /* ---------------- stations ---------------- */
   const stations = isPhone
     ? [
-        { cam: new THREE.Vector3(-4.2, 1.15, 3.0), look: new THREE.Vector3(-4.2, 0.66, 0) },
-        { cam: new THREE.Vector3(0, 1.95, 5.2), look: new THREE.Vector3(0, 0.72, 0) },
-        { cam: new THREE.Vector3(4.35, 0.72, 3.7), look: new THREE.Vector3(4.35, -0.32, 0) }
+        { cam: new THREE.Vector3(-4.2, 1.3, 3.5), look: new THREE.Vector3(-4.2, 0.8, 0) },
+        { cam: new THREE.Vector3(0, 2.05, 5.9), look: new THREE.Vector3(0, 0.86, 0) },
+        { cam: new THREE.Vector3(4.35, 0.9, 4.1), look: new THREE.Vector3(4.35, -0.24, 0) }
       ]
     : [
-        { cam: new THREE.Vector3(-4.2, 1.2, 2.75), look: new THREE.Vector3(-4.2, 0.66, 0) },
-        { cam: new THREE.Vector3(0, 1.9, 4.75), look: new THREE.Vector3(0, 0.68, 0) },
-        { cam: new THREE.Vector3(4.35, 0.78, 3.15), look: new THREE.Vector3(4.35, -0.34, 0) }
+        { cam: new THREE.Vector3(-4.2, 1.32, 3.15), look: new THREE.Vector3(-4.2, 0.8, 0) },
+        { cam: new THREE.Vector3(0, 2.05, 5.35), look: new THREE.Vector3(0, 0.84, 0) },
+        { cam: new THREE.Vector3(4.35, 0.9, 3.6), look: new THREE.Vector3(4.35, -0.24, 0) }
       ];
   [cardsGroup, laptop].forEach((g) => { if (g) g.visible = false; });
   const lookAt = stations[0].look.clone();
@@ -552,6 +554,7 @@ function start() {
     document.body.setAttribute('data-station', String(i));
     [badgePivot, cardsGroup, laptop].forEach((g, j) => { if (g) g.visible = (j === i); });
     [badgeGround, cardsGround, laptopGround].forEach((g, j) => { if (g) g.visible = (j === i); });
+    pool.position.x = [-4.2, 0, 4.35][i];
     const s = stations[i];
     if (gsap && !instant) {
       gsap.to(camera.position, { x: s.cam.x, y: s.cam.y, z: s.cam.z, duration: reduce ? 0.01 : 1.05, ease: 'power2.inOut' });
