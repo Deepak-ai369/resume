@@ -760,3 +760,9 @@ body[data-station="1"] .stage-tools { opacity: 1; pointer-events: auto; }
 .stage { display: block !important; width: 100% !important; max-width: 100% !important;
   height: clamp(340px, 56vh, 560px); position: relative; overflow: hidden; margin: 0 0 6px; }
 @media (max-width: 640px) { .stage { height: 42vh !important; min-height: 270px !important; } }
+
+/* copy section: natural height, no flex centring gaps */
+.hero { display: block !important; min-height: 0 !important; height: auto !important;
+  align-items: flex-start !important; padding: 22px 0 0 !important; }
+.hero-in { padding: 0 20px; }
+@media (max-width: 640px) { .hero-in { padding: 0 16px; } }
