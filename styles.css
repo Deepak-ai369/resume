@@ -752,3 +752,14 @@ body[data-station="1"] .stage-tools { opacity: 1; pointer-events: auto; }
   .stage-ui { bottom: 10px; gap: 8px; padding: 0 10px; }
   .stage-tools { display: none; }
 }
+
+/* hard fix: copy band stacked above the stage band, never side by side */
+.hero { display: block !important; align-items: stretch !important; min-height: 0 !important; }
+.hero-in, .stage { width: 100% !important; max-width: 100% !important; }
+.stage { margin: 18px 0 0 !important; }
+@media (max-width: 640px) {
+  .hero-in { padding: 0 16px !important; }
+  .stage { height: 44vh !important; min-height: 280px !important; margin-top: 14px !important; }
+  .stage-ui { padding: 0 8px !important; }
+  .station { font-size: 11.5px !important; padding: 5px 10px !important; }
+}
