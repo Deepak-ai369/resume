@@ -297,7 +297,7 @@ function start() {
   const DESK_Y = -1.15;
 
   const desk = new THREE.Mesh(
-    new THREE.PlaneGeometry(80, 80),
+    new THREE.PlaneGeometry(240, 240),
     new THREE.MeshStandardMaterial({ color: 0x0d1016, roughness: 0.55, metalness: 0.4 })
   );
   desk.rotation.x = -Math.PI / 2;
@@ -352,8 +352,8 @@ function start() {
     return g;
   }
   const badgeGround = groundGroup([
-    ground(-4.2, 0.15, 3.0, 2.1, shadowTex, 0.8),
-    ground(-4.2, 0.15, 4.4, 2.8, glossTex, 0.32, 0.016)
+    ground(-4.2, 0.15, 3.0, 2.1, shadowTex, 0.55),
+    ground(-4.2, 0.15, 4.4, 2.8, glossTex, 0.18, 0.016)
   ]);
   const cardsGround = groundGroup([
     ground(0, 0.15, 9.5, 5.4, shadowTex, 0.62),
@@ -370,13 +370,13 @@ function start() {
   const dustGeo = new THREE.BufferGeometry();
   const dustPos = new Float32Array(DUST * 3);
   for (let i = 0; i < DUST; i++) {
-    dustPos[i * 3] = (Math.random() - 0.5) * 18;
-    dustPos[i * 3 + 1] = Math.random() * 3.6 - 0.9;
-    dustPos[i * 3 + 2] = (Math.random() - 0.35) * 7;
+    dustPos[i * 3] = (Math.random() - 0.5) * 14;
+    dustPos[i * 3 + 1] = Math.random() * 2.8 - 0.95;
+    dustPos[i * 3 + 2] = (Math.random() - 0.3) * 5.5;
   }
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-    color: 0xbcd4ff, size: isPhone ? 0.045 : 0.035, transparent: true, opacity: 0.55,
+    color: 0xbcd4ff, size: isPhone ? 0.04 : 0.03, transparent: true, opacity: 0.38,
     depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
   }));
   scene.add(dust);
@@ -424,8 +424,8 @@ function start() {
       const t = i / 12;
       pts.push(new THREE.Vector3(
         Math.sin(t * Math.PI) * 0.22 + badgePivot.rotation.z * 1.2 * t,
-        lerp(0.62, 0, t),
-        -t * 1.05
+        lerp(0.66, 0.18, t),
+        -t * 2.3
       ));
     }
     const curve = new THREE.CatmullRomCurve3(pts);
