@@ -62,7 +62,7 @@ function start() {
   const pickable = [];
 
   function makeLabel(text) {
-    const fs = 40, pad = 16;
+    const fs = 36, pad = 15;
     const c = document.createElement('canvas');
     let ctx = c.getContext('2d');
     const font = '600 ' + fs + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
@@ -79,9 +79,9 @@ function start() {
     tex.minFilter = THREE.LinearFilter;
     tex.needsUpdate = true;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: tex, transparent: true, depthWrite: false, opacity: 0.92, fog: true
+      map: tex, transparent: true, depthWrite: false, opacity: 0.8, fog: true
     }));
-    const s = 0.0056;
+    const s = 0.0052;
     sprite.scale.set(c.width * s, c.height * s, 1);
     return sprite;
   }
@@ -110,18 +110,18 @@ function start() {
       mesh.add(wire);
 
       const angle = (i / n) * Math.PI * 2;
-      const radius = 4.5 + (i % 3) * 1.05;
+      const radius = 5.0 + (i % 3) * 1.25;
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
-      const y = Math.sin(i * 1.7) * 1.1 - 0.1;
+      const y = Math.sin(i * 2.1) * 1.35 - 0.1;
 
       const node = new THREE.Group();
       node.position.set(x, y, z);
       node.add(mesh);
 
       const label = makeLabel(r.name);
-      label.position.set(0, size + 0.42, 0);
-      label.userData.baseOpacity = 0.92;
+      label.position.set(0, (i % 2 === 0 ? 1 : -1) * (size + 0.5), 0);
+      label.userData.baseOpacity = 0.8;
       node.add(label);
 
       if (pinned) {
@@ -246,10 +246,21 @@ function start() {
     return hits.length ? hits[0].object : null;
   }
 
+  function setLabel(obj, opacity) {
+    if (!obj) return;
+    const node = obj.userData.node;
+    if (!node) return;
+    node.children.forEach((c) => {
+      if (c.isSprite) c.material.opacity = opacity;
+    });
+  }
+
   function hover(ev) {
     const obj = hitTest(ev);
     if (obj === hovered) return;
+    if (hovered) setLabel(hovered, 0.8);
     hovered = obj;
+    if (obj) setLabel(obj, 1);
     canvas.style.cursor = obj ? 'pointer' : 'grab';
   }
 
