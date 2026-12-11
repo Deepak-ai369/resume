@@ -474,22 +474,22 @@ function start() {
     });
 
     // depth: blurred cards behind and a couple in front, never pickable
-    const ghosts = isPhone ? 4 : 7;
+    const ghosts = isPhone ? 5 : 9;
     for (let g = 0; g < ghosts; g++) {
       const repo = list[g % list.length];
-      const near = g >= (isPhone ? 3 : 5);
-      const size = near ? 1.15 : 1.05;
+      const near = g >= ghosts - 2;
+      const size = near ? 1.3 : 1.08;
       const m = new THREE.Mesh(
         new THREE.PlaneGeometry(CARD_W * size, CARD_H * size),
         new THREE.MeshBasicMaterial({
-          map: cardTexture(repo, g, true, near ? 13 : 7), transparent: true,
-          opacity: near ? 0.26 : 0.45, depthWrite: false
+          map: cardTexture(repo, g, true, near ? 12 : 5), transparent: true,
+          opacity: near ? 0.3 : 0.62, depthWrite: false
         })
       );
       m.position.set(
-        (g % 2 ? 1 : -1) * (2.9 + (g % 3) * 0.7),
-        ((g % 3) - 1) * 1.15,
-        near ? 2.6 + g * 0.3 : -2.4 - g * 0.4
+        (g % 2 ? 1 : -1) * (2.55 + (g % 3) * 0.85),
+        ((g % 4) - 1.4) * 0.85,
+        near ? 2.3 + g * 0.25 : -1.7 - (g % 3) * 0.55
       );
       m.rotation.z = (g % 2 ? -1 : 1) * 0.05;
       cardsGroup.add(m);
