@@ -35,23 +35,37 @@ function start() {
   const isPhone = window.innerWidth < 720;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone ? 1.6 : 1.75));
   renderer.setClearColor(0x0a0b0d, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a0b0d, 0.045);
+  scene.fog = new THREE.FogExp2(0x0a0b0d, 0.028);
 
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 90);
   camera.position.set(-2.6, 1.1, 2.4);
 
-  scene.add(new THREE.AmbientLight(0x93a6c4, 1.0));
-  scene.add(new THREE.HemisphereLight(0xa8c4ff, 0x14161b, 0.7));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2);
-  key.position.set(2.5, 5, 4);
+  scene.add(new THREE.AmbientLight(0x8fa3c0, 0.5));
+  scene.add(new THREE.HemisphereLight(0x9fb8e6, 0x090b0f, 0.5));
+
+  // warm key, casting the contact shadows
+  const key = new THREE.DirectionalLight(0xffd8ab, 2.5);
+  key.position.set(-4.5, 7.5, 5);
+  key.castShadow = true;
+  const SM = isPhone ? 512 : 1024;
+  key.shadow.mapSize.set(SM, SM);
+  key.shadow.camera.left = -9; key.shadow.camera.right = 9;
+  key.shadow.camera.top = 9; key.shadow.camera.bottom = -9;
+  key.shadow.camera.near = 1; key.shadow.camera.far = 26;
+  key.shadow.bias = -0.0015;
+  key.shadow.radius = 3;
   scene.add(key);
-  const rim = new THREE.PointLight(0x58a6ff, 60, 30);
-  rim.position.set(-4, 2.4, -2);
+
+  // cool rim from behind, so edges read against the dark
+  const rim = new THREE.PointLight(0x5aa2ff, 110, 40);
+  rim.position.set(-5.5, 3.6, -4);
   scene.add(rim);
-  const rim2 = new THREE.PointLight(0xa371f7, 45, 30);
-  rim2.position.set(4, 0.4, -2);
+  const rim2 = new THREE.PointLight(0x8b5cff, 70, 34);
+  rim2.position.set(6, 1.4, -3.5);
   scene.add(rim2);
 
   /* ---------------- textures ---------------- */
@@ -178,10 +192,13 @@ function start() {
     });
   }
 
-  function cardTexture(repo, idx) {
+  function cardTexture(repo, idx, blur) {
     const lang = repo.language || '';
     const dot = LANG[lang] || '#8b949e';
-    return makeTexture(512, 328, (ctx, w, h) => {
+    return makeTexture(768, 492, (ctx, W, H) => {
+      const w = 512, h = 328;
+      ctx.scale(1.5, 1.5);
+      if (blur) ctx.filter = 'blur(6px)';
       ctx.clearRect(0, 0, w, h);
       const g = ctx.createLinearGradient(0, 0, w, h);
       g.addColorStop(0, 'rgba(64,74,88,0.96)');
@@ -276,19 +293,108 @@ function start() {
     });
   }
 
+  /* ---------------- desk, light pool, dust ---------------- */
+  const DESK_Y = -1.15;
+
+  const desk = new THREE.Mesh(
+    new THREE.PlaneGeometry(80, 80),
+    new THREE.MeshStandardMaterial({ color: 0x0d1016, roughness: 0.55, metalness: 0.4 })
+  );
+  desk.rotation.x = -Math.PI / 2;
+  desk.position.y = DESK_Y;
+  desk.receiveShadow = true;
+  scene.add(desk);
+
+  const poolTex = makeTexture(256, 256, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    g.addColorStop(0, 'rgba(255,214,170,0.26)');
+    g.addColorStop(0.4, 'rgba(150,185,255,0.09)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  });
+  const pool = new THREE.Mesh(
+    new THREE.PlaneGeometry(20, 13),
+    new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+  );
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.set(0, DESK_Y + 0.008, 0.6);
+  scene.add(pool);
+
+  function softDisc(inner, mid, outer) {
+    return makeTexture(256, 256, (ctx, w, h) => {
+      const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      g.addColorStop(0, inner);
+      g.addColorStop(0.45, mid);
+      g.addColorStop(1, outer);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    });
+  }
+  const shadowTex = softDisc('rgba(0,0,0,0.85)', 'rgba(0,0,0,0.42)', 'rgba(0,0,0,0)');
+  const glossTex = softDisc('rgba(150,190,255,0.5)', 'rgba(120,150,220,0.16)', 'rgba(0,0,0,0)');
+
+  // contact shadow + a soft gloss on the desk, so things sit on it
+  function ground(x, z, w, d, tex, opacity, lift) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, d),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: opacity, depthWrite: false })
+    );
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x, DESK_Y + (lift || 0.012), z);
+    scene.add(m);
+    return m;
+  }
+  function groundGroup(items) {
+    const g = new THREE.Group();
+    items.forEach((m) => g.add(m));
+    scene.add(g);
+    return g;
+  }
+  const badgeGround = groundGroup([
+    ground(-4.2, 0.15, 3.0, 2.1, shadowTex, 0.8),
+    ground(-4.2, 0.15, 4.4, 2.8, glossTex, 0.32, 0.016)
+  ]);
+  const cardsGround = groundGroup([
+    ground(0, 0.15, 9.5, 5.4, shadowTex, 0.62),
+    ground(0, 0.15, 12, 6.4, glossTex, 0.24, 0.016)
+  ]);
+  const laptopGround = groundGroup([
+    ground(4.35, 0.25, 5.2, 3.6, shadowTex, 0.78),
+    ground(4.35, 0.25, 6.4, 4.0, glossTex, 0.3, 0.016)
+  ]);
+  [cardsGround, laptopGround].forEach((g) => { g.visible = false; });
+
+  // fine dust hanging in the key light
+  const DUST = isPhone ? 130 : 240;
+  const dustGeo = new THREE.BufferGeometry();
+  const dustPos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    dustPos[i * 3] = (Math.random() - 0.5) * 20;
+    dustPos[i * 3 + 1] = Math.random() * 5.5 - 0.9;
+    dustPos[i * 3 + 2] = (Math.random() - 0.4) * 10;
+  }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    color: 0xbcd4ff, size: isPhone ? 0.045 : 0.035, transparent: true, opacity: 0.55,
+    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+  }));
+  scene.add(dust);
+
   /* ---------------- badge ---------------- */
   const badgePivot = new THREE.Group();
-  badgePivot.position.set(-4.2, 2.2, 0);
+  badgePivot.position.set(-4.2, 1.62, 0);
   scene.add(badgePivot);
 
   const badge = new THREE.Group();
   badge.position.set(0, -0.95, 0);
+  badge.rotation.x = -0.1;
+  badge.scale.setScalar(1.16);
   badgePivot.add(badge);
 
   const cardBody = new THREE.Mesh(
     new THREE.BoxGeometry(1.02, 1.36, 0.05),
     new THREE.MeshStandardMaterial({ color: 0x0f141b, metalness: 0.4, roughness: 0.45 })
   );
+  cardBody.castShadow = true;
   badge.add(cardBody);
 
   const frontMat = new THREE.MeshBasicMaterial({ map: badgeFront(), transparent: true });
@@ -332,10 +438,10 @@ function start() {
 
   /* ---------------- cards ---------------- */
   const cardsGroup = new THREE.Group();
-  cardsGroup.position.set(0, 0.1, 0);
+  cardsGroup.position.set(0, 0.72, 0);
   scene.add(cardsGroup);
 
-  const CARD_W = 1.0, CARD_H = 0.64, GAP_X = 1.08, GAP_Y = 0.72;
+  const CARD_W = 1.46, CARD_H = 0.94, GAP_X = 1.58, GAP_Y = 1.06;
   const cards = [];
   let order = [];
 
@@ -364,16 +470,39 @@ function start() {
       cards.push(mesh);
       cardsGroup.add(mesh);
     });
+
+    // depth: blurred cards behind and a couple in front, never pickable
+    const ghosts = isPhone ? 4 : 7;
+    for (let g = 0; g < ghosts; g++) {
+      const repo = list[g % list.length];
+      const near = g >= (isPhone ? 3 : 5);
+      const size = near ? 1.7 : 1.15;
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(CARD_W * size, CARD_H * size),
+        new THREE.MeshBasicMaterial({
+          map: cardTexture(repo, g, true), transparent: true,
+          opacity: near ? 0.34 : 0.5, depthWrite: false
+        })
+      );
+      m.position.set(
+        (g % 2 ? 1 : -1) * (2.9 + (g % 3) * 0.7),
+        ((g % 3) - 1) * 1.15,
+        near ? 1.9 + g * 0.25 : -2.4 - g * 0.4
+      );
+      m.rotation.z = (g % 2 ? -1 : 1) * 0.05;
+      cardsGroup.add(m);
+    }
   }
 
   /* ---------------- laptop ---------------- */
   const laptop = new THREE.Group();
-  laptop.position.set(4.2, -0.62, 0);
-  laptop.scale.setScalar(1.04);
+  laptop.position.set(4.35, -1.11, 0.1);
+  laptop.scale.setScalar(1.3);
   scene.add(laptop);
 
   const metal = new THREE.MeshStandardMaterial({ color: 0x3a424d, metalness: 0.85, roughness: 0.35 });
   const base = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.07, 1.3), metal);
+  base.castShadow = true;
   base.position.y = 0;
   laptop.add(base);
   const kb = new THREE.Mesh(
@@ -388,6 +517,7 @@ function start() {
   lid.rotation.x = -0.24;
   laptop.add(lid);
   const lidBody = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.28, 0.05), metal);
+  lidBody.castShadow = true;
   lidBody.position.y = 0.64;
   lid.add(lidBody);
   const screenTex = laptopScreen();
@@ -402,14 +532,14 @@ function start() {
   /* ---------------- stations ---------------- */
   const stations = isPhone
     ? [
-        { cam: new THREE.Vector3(-4.2, 1.0, 4.0), look: new THREE.Vector3(-4.2, 0.6, 0) },
-        { cam: new THREE.Vector3(0, 0.2, 5.6), look: new THREE.Vector3(0, -0.25, 0) },
-        { cam: new THREE.Vector3(4.2, 0.3, 4.2), look: new THREE.Vector3(4.2, -0.1, 0) }
+        { cam: new THREE.Vector3(-4.2, 1.15, 3.0), look: new THREE.Vector3(-4.2, 0.66, 0) },
+        { cam: new THREE.Vector3(0, 1.95, 5.2), look: new THREE.Vector3(0, 0.72, 0) },
+        { cam: new THREE.Vector3(4.35, 0.72, 3.7), look: new THREE.Vector3(4.35, -0.32, 0) }
       ]
     : [
-        { cam: new THREE.Vector3(-4.2, 1.15, 2.7), look: new THREE.Vector3(-5.15, 0.9, 0) },
-        { cam: new THREE.Vector3(0, 0.15, 4.25), look: new THREE.Vector3(0, -0.15, 0) },
-        { cam: new THREE.Vector3(4.35, 0.55, 3.5), look: new THREE.Vector3(4.6, -0.05, 0) }
+        { cam: new THREE.Vector3(-4.2, 1.2, 2.75), look: new THREE.Vector3(-4.2, 0.66, 0) },
+        { cam: new THREE.Vector3(0, 1.9, 4.75), look: new THREE.Vector3(0, 0.68, 0) },
+        { cam: new THREE.Vector3(4.35, 0.78, 3.15), look: new THREE.Vector3(4.35, -0.34, 0) }
       ];
   [cardsGroup, laptop].forEach((g) => { if (g) g.visible = false; });
   const lookAt = stations[0].look.clone();
@@ -421,6 +551,7 @@ function start() {
     document.querySelectorAll('.station').forEach((b, j) => b.classList.toggle('on', j === i));
     document.body.setAttribute('data-station', String(i));
     [badgePivot, cardsGroup, laptop].forEach((g, j) => { if (g) g.visible = (j === i); });
+    [badgeGround, cardsGround, laptopGround].forEach((g, j) => { if (g) g.visible = (j === i); });
     const s = stations[i];
     if (gsap && !instant) {
       gsap.to(camera.position, { x: s.cam.x, y: s.cam.y, z: s.cam.z, duration: reduce ? 0.01 : 1.05, ease: 'power2.inOut' });
@@ -604,6 +735,9 @@ function start() {
       });
       lid.rotation.x = -0.24 + Math.sin(t * 0.4) * 0.004;
     }
+
+    dust.rotation.y += dt * 0.02;
+    dust.position.y = Math.sin(t * 0.3) * 0.12;
 
     camera.lookAt(lookAt);
     renderer.render(scene, camera);
