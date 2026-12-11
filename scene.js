@@ -163,7 +163,7 @@ function start() {
         ['LINKEDIN', 'in/deepak-adhikari-37b078253'],
         ['GITHUB', 'github.com/Deepak-ai369'],
         ['EMAIL', 'adhikarideepak602@gmail.com'],
-        ['WHERE', 'Haldwani, India. Remote or anywhere.']
+        ['WHERE', 'Haldwani, India. Open to remote work.']
       ];
       let y = 186;
       rows.forEach((r) => {
@@ -278,7 +278,7 @@ function start() {
 
   /* ---------------- badge ---------------- */
   const badgePivot = new THREE.Group();
-  badgePivot.position.set(-2.6, 2.2, 0);
+  badgePivot.position.set(-4.2, 2.2, 0);
   scene.add(badgePivot);
 
   const badge = new THREE.Group();
@@ -368,7 +368,7 @@ function start() {
 
   /* ---------------- laptop ---------------- */
   const laptop = new THREE.Group();
-  laptop.position.set(2.6, -0.55, 0);
+  laptop.position.set(4.2, -0.55, 0);
   scene.add(laptop);
 
   const metal = new THREE.MeshStandardMaterial({ color: 0x3a424d, metalness: 0.85, roughness: 0.35 });
@@ -401,14 +401,14 @@ function start() {
   /* ---------------- stations ---------------- */
   const stations = isPhone
     ? [
-        { cam: new THREE.Vector3(-2.6, 1.3, 4.6), look: new THREE.Vector3(-2.6, 0.75, 0) },
+        { cam: new THREE.Vector3(-4.2, 1.3, 4.6), look: new THREE.Vector3(-4.2, 0.7, 0) },
         { cam: new THREE.Vector3(0, 0.35, 7.8), look: new THREE.Vector3(0, -0.15, 0) },
-        { cam: new THREE.Vector3(2.6, 0.6, 5.6), look: new THREE.Vector3(2.6, 0.0, 0) }
+        { cam: new THREE.Vector3(4.2, 0.6, 5.6), look: new THREE.Vector3(4.2, 0.05, 0) }
       ]
     : [
-        { cam: new THREE.Vector3(-2.6, 1.05, 3.0), look: new THREE.Vector3(-2.6, 0.5, 0) },
+        { cam: new THREE.Vector3(-4.2, 1.0, 2.8), look: new THREE.Vector3(-4.9, 0.42, 0) },
         { cam: new THREE.Vector3(0, 0.05, 4.4), look: new THREE.Vector3(0, -0.4, 0) },
-        { cam: new THREE.Vector3(2.6, 0.35, 3.3), look: new THREE.Vector3(2.6, -0.25, 0) }
+        { cam: new THREE.Vector3(4.2, 0.35, 3.2), look: new THREE.Vector3(4.9, -0.25, 0) }
       ];
   const lookAt = stations[0].look.clone();
   let station = 0;
