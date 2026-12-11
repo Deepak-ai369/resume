@@ -224,9 +224,13 @@
     return Math.floor(d / 365) + ' years ago';
   }
 
-  function render(repos, live) {
-    repos.sort(function (a, b) { return (b.pushed || '').localeCompare(a.pushed || ''); });
-    var stars = repos.reduce(function (n, r) { return n + (r.stars || 0); }, 0);
+  var PINNED = ['studyflow', 'relay-mini-helpdesk', 'breathe-esg-prototype'];
+
+  function render(all, live) {
+    all.sort(function (a, b) { return (b.pushed || '').localeCompare(a.pushed || ''); });
+    var total = all.length;
+    var stars = all.reduce(function (n, r) { return n + (r.stars || 0); }, 0);
+    var repos = all.filter(function (r) { return PINNED.indexOf(r.name) === -1; });
     list.innerHTML = repos.map(function (r) {
       var desc = r.description || DESC[r.name] || '';
       var lang = r.language || '';
@@ -241,7 +245,7 @@
         '</span></a>';
     }).join('');
 
-    countEl.textContent = repos.length + ' repositories';
+    countEl.textContent = total + ' repositories';
     stampEl.textContent = live ? (stars ? stars + ' stars, live from GitHub' : 'live from GitHub') : 'cached copy';
     if (noteEl && !live) {
       noteEl.textContent = 'GitHub did not answer just now, so this is the list as it stood on 11 Dec 2026. The links still go to the real repositories.';
