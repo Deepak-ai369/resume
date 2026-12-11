@@ -50,7 +50,7 @@ function start() {
   // warm key, casting the contact shadows
   const key = new THREE.DirectionalLight(0xffd8ab, 2.5);
   key.position.set(-4.5, 7.5, 5);
-  key.castShadow = true;
+  key.castShadow = !isPhone;
   const SM = isPhone ? 512 : 1024;
   key.shadow.mapSize.set(SM, SM);
   key.shadow.camera.left = -9; key.shadow.camera.right = 9;
@@ -715,6 +715,7 @@ function start() {
   let visible = true;
   let paused = false;
   const clock = new THREE.Clock();
+  let degraded = false, frames = 0, tStart = performance.now();
 
   function resize() {
     const r = stage.getBoundingClientRect();
@@ -737,6 +738,18 @@ function start() {
         c.rotation.z = (i % 2 ? 1 : -1) * 0.008 + Math.sin(t * 0.5 + i) * 0.004;
       });
       lid.rotation.x = -0.24 + Math.sin(t * 0.4) * 0.004;
+    }
+
+    frames++;
+    if (!degraded && frames > 90) {
+      const avg = (performance.now() - tStart) / frames;
+      if (avg > 1000 / 45) {
+        degraded = true;
+        renderer.shadowMap.enabled = false;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.2));
+        scene.traverse((o) => { if (o.isMesh && o.material) o.material.needsUpdate = true; });
+        resize();
+      }
     }
 
     dust.rotation.y += dt * 0.02;
