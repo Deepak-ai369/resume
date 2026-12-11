@@ -184,9 +184,9 @@ function start() {
     return makeTexture(512, 328, (ctx, w, h) => {
       ctx.clearRect(0, 0, w, h);
       const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, 'rgba(38,45,56,0.92)');
-      g.addColorStop(0.55, 'rgba(24,29,37,0.92)');
-      g.addColorStop(1, 'rgba(18,22,28,0.94)');
+      g.addColorStop(0, 'rgba(64,74,88,0.96)');
+      g.addColorStop(0.55, 'rgba(42,50,61,0.96)');
+      g.addColorStop(1, 'rgba(30,36,45,0.97)');
       ctx.fillStyle = g;
       roundRect(ctx, 4, 4, w - 8, h - 8, 26);
       ctx.fill();
@@ -211,7 +211,7 @@ function start() {
       const name = repo.name.length > 22 ? repo.name.slice(0, 21) + '\u2026' : repo.name;
       ctx.fillText(name, 28, 66);
 
-      ctx.fillStyle = '#9aa3ad';
+      ctx.fillStyle = '#cfd6de';
       ctx.font = '400 20px -apple-system, Segoe UI, sans-serif';
       wrapText(ctx, repo.description || '', 28, 108, w - 56, 27, 3);
 
@@ -368,7 +368,8 @@ function start() {
 
   /* ---------------- laptop ---------------- */
   const laptop = new THREE.Group();
-  laptop.position.set(4.2, -0.55, 0);
+  laptop.position.set(4.2, -0.35, 0);
+  laptop.scale.setScalar(1.12);
   scene.add(laptop);
 
   const metal = new THREE.MeshStandardMaterial({ color: 0x3a424d, metalness: 0.85, roughness: 0.35 });
@@ -407,8 +408,8 @@ function start() {
       ]
     : [
         { cam: new THREE.Vector3(-4.2, 1.18, 2.9), look: new THREE.Vector3(-5.15, 0.92, 0) },
-        { cam: new THREE.Vector3(0, 0.05, 4.4), look: new THREE.Vector3(0, -0.4, 0) },
-        { cam: new THREE.Vector3(4.2, 0.35, 3.2), look: new THREE.Vector3(4.9, -0.25, 0) }
+        { cam: new THREE.Vector3(0, 0.05, 3.45), look: new THREE.Vector3(0, -0.32, 0) },
+        { cam: new THREE.Vector3(4.2, 0.42, 2.7), look: new THREE.Vector3(4.85, -0.12, 0) }
       ];
   const lookAt = stations[0].look.clone();
   let station = 0;
