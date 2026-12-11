@@ -408,8 +408,8 @@ function start() {
       ]
     : [
         { cam: new THREE.Vector3(-4.2, 1.15, 2.7), look: new THREE.Vector3(-5.15, 0.9, 0) },
-        { cam: new THREE.Vector3(0, 0.05, 3.1), look: new THREE.Vector3(0, -0.3, 0) },
-        { cam: new THREE.Vector3(4.3, 0.35, 2.5), look: new THREE.Vector3(4.62, -0.1, 0) }
+        { cam: new THREE.Vector3(0, 0.15, 4.25), look: new THREE.Vector3(0, -0.15, 0) },
+        { cam: new THREE.Vector3(4.35, 0.55, 3.5), look: new THREE.Vector3(4.6, -0.05, 0) }
       ];
   [cardsGroup, laptop].forEach((g) => { if (g) g.visible = false; });
   const lookAt = stations[0].look.clone();
