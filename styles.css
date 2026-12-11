@@ -744,7 +744,7 @@ body[data-station="1"] .stage-tools { opacity: 1; pointer-events: auto; }
 
 /* stage controls: pinned to the bottom of the stage band */
 .stage-ui {
-  position: absolute; left: 0; right: 0; bottom: 14px; z-index: 4;
+  position: absolute !important; left: 0 !important; right: 0 !important; bottom: 14px !important; top: auto !important; z-index: 4;
   display: flex; align-items: center; justify-content: center;
   gap: 10px; flex-wrap: wrap; padding: 0 16px; pointer-events: none;
 }
