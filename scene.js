@@ -401,12 +401,12 @@ function start() {
   /* ---------------- stations ---------------- */
   const stations = isPhone
     ? [
-        { cam: new THREE.Vector3(-4.2, 1.3, 4.6), look: new THREE.Vector3(-4.2, 0.7, 0) },
+        { cam: new THREE.Vector3(-4.2, 1.35, 4.7), look: new THREE.Vector3(-4.2, 0.95, 0) },
         { cam: new THREE.Vector3(0, 0.35, 7.8), look: new THREE.Vector3(0, -0.15, 0) },
         { cam: new THREE.Vector3(4.2, 0.6, 5.6), look: new THREE.Vector3(4.2, 0.05, 0) }
       ]
     : [
-        { cam: new THREE.Vector3(-4.2, 1.0, 2.8), look: new THREE.Vector3(-4.9, 0.42, 0) },
+        { cam: new THREE.Vector3(-4.2, 1.18, 2.9), look: new THREE.Vector3(-5.15, 0.92, 0) },
         { cam: new THREE.Vector3(0, 0.05, 4.4), look: new THREE.Vector3(0, -0.4, 0) },
         { cam: new THREE.Vector3(4.2, 0.35, 3.2), look: new THREE.Vector3(4.9, -0.25, 0) }
       ];
