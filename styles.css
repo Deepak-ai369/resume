@@ -678,6 +678,10 @@ body:not([data-station="0"]) .hero-copy .crumb,
 body:not([data-station="0"]) .hero-copy h1,
 body:not([data-station="0"]) .hero-copy .pr-meta,
 body:not([data-station="0"]) .hero-copy .hero-lede { opacity: .16; }
+body[data-station="2"] .hero-copy .crumb,
+body[data-station="2"] .hero-copy h1,
+body[data-station="2"] .hero-copy .pr-meta,
+body[data-station="2"] .hero-copy .hero-lede { opacity: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .hero-hint {
   position: absolute; top: 16px; left: 0; right: 0; z-index: 3; text-align: center;
