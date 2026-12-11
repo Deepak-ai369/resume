@@ -766,3 +766,8 @@ body[data-station="1"] .stage-tools { opacity: 1; pointer-events: auto; }
   align-items: flex-start !important; padding: 22px 0 0 !important; }
 .hero-in { padding: 0 20px; }
 @media (max-width: 640px) { .hero-in { padding: 0 16px; } }
+
+/* desktop: keep the whole stage band visible without scrolling */
+@media (min-width: 641px) {
+  .stage { height: clamp(300px, 40vh, 430px) !important; }
+}
