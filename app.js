@@ -425,11 +425,23 @@
 
   /* ---------------- lazy-load the 3D scene ---------------- */
   function loadScene() {
-    var s = document.createElement('script');
-    s.type = 'module';
-    s.src = 'scene.js?v=10';
-    s.onerror = function () { setMode('list'); };
-    document.body.appendChild(s);
+    var g = document.createElement('script');
+    g.src = 'vendor/gsap.min.js?v=1';
+    g.onload = function () {
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'scene.js?v=11';
+      s.onerror = function () { setMode('list'); };
+      document.body.appendChild(s);
+    };
+    g.onerror = function () {
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'scene.js?v=11';
+      s.onerror = function () { setMode('list'); };
+      document.body.appendChild(s);
+    };
+    document.body.appendChild(g);
   }
   window.addEventListener('load', function () {
     if ('requestIdleCallback' in window) requestIdleCallback(loadScene, { timeout: 1200 });
