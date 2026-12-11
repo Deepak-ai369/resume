@@ -673,6 +673,15 @@ footer {
 }
 .hero-in .btn, .hero-in a { pointer-events: auto; }
 .hero-lede { margin: 12px 0 0; max-width: 48ch; color: #b6bdc6; font-size: 15px; }
+.hero-copy .crumb, .hero-copy h1, .hero-copy .pr-meta, .hero-copy .hero-lede { transition: opacity .32s ease; }
+body[data-station="1"] .hero-copy .crumb,
+body[data-station="1"] .hero-copy h1,
+body[data-station="1"] .hero-copy .pr-meta,
+body[data-station="1"] .hero-copy .hero-lede,
+body[data-station="2"] .hero-copy .crumb,
+body[data-station="2"] .hero-copy h1,
+body[data-station="2"] .hero-copy .pr-meta,
+body[data-station="2"] .hero-copy .hero-lede { opacity: .18; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .hero-hint {
   position: absolute; top: 16px; left: 0; right: 0; z-index: 3; text-align: center;
