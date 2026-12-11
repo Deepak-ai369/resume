@@ -430,14 +430,14 @@
     g.onload = function () {
       var s = document.createElement('script');
       s.type = 'module';
-      s.src = 'scene.js?v=24';
+      s.src = 'scene.js?v=25';
       s.onerror = function () { setMode('list'); };
       document.body.appendChild(s);
     };
     g.onerror = function () {
       var s = document.createElement('script');
       s.type = 'module';
-      s.src = 'scene.js?v=24';
+      s.src = 'scene.js?v=25';
       s.onerror = function () { setMode('list'); };
       document.body.appendChild(s);
     };
